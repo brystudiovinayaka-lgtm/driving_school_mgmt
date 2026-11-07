@@ -1,0 +1,19 @@
+# Optional: run PostgreSQL locally instead of the default embedded H2 DB.
+# Start with: docker compose up -d
+# Then run the backend with: mvn spring-boot:run -Dspring-boot.run.profiles=postgres
+version: "3.8"
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: drivetrackpro-postgres
+    environment:
+      POSTGRES_DB: drivetrackpro
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - drivetrackpro-pgdata:/var/lib/postgresql/data
+
+volumes:
+  drivetrackpro-pgdata:

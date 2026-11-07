@@ -1,0 +1,40 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: drivetrack-pro
+  datasource:
+    # Neon PostgreSQL Remote Database Connection
+    url: jdbc:postgresql://ep-plain-glade-bcg9gav4-pooler.c-16.us-east-1.aws.neon.tech/neondb?sslmode=require
+    driver-class-name: org.postgresql.Driver
+    username: neondb_owner
+    password: npg_bihdYej3HF1P
+    # Hikari connection pool configuration to handle Neon's auto-sleep feature safely
+    hikari:
+      initialization-fail-timeout: 0
+      connection-timeout: 30000
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false
+
+app:
+  jwt:
+    secret: "drivetrackpro-super-secret-key-change-this-in-production-min-256-bits"
+    expiration-ms: 43200000   # 12 hours
+  otp:
+    length: 6
+    expiry-minutes: 10
+    max-attempts: 3
+    lockout-minutes: 60
+    expose-in-response: true
+  cors:
+    allowed-origins: "http://localhost:5173,http://localhost:3000"
+  seed:
+    enabled: true
+    demo-data: false
