@@ -1,7 +1,8 @@
 import axios from 'axios';
 
 const client = axios.create({
-  baseURL: '/api',
+  // Empty VITE_API_BASE_URL => relative '/api', served by the Vite dev proxy (see vite.config.js).
+  baseURL: `${(import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '')}/api`,
 });
 
 client.interceptors.request.use((config) => {
