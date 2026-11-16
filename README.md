@@ -130,6 +130,23 @@ Monthly gross salary = `totalMonthlyPoints × pointRate` (point rate is configur
 
 ## Configuration
 
+### Deployed frontend CORS
+
+The backend allows `http://localhost:5173`, `http://localhost:3000`, and
+`https://driving-school-mgmtfrontend.vercel.app` by default. To override this list,
+set `APP_CORS_ALLOWED_ORIGINS` on the backend (Render) to a comma-separated list
+of exact frontend origins, without paths or trailing slashes:
+
+```text
+APP_CORS_ALLOWED_ORIGINS=http://localhost:5173,http://localhost:3000,https://driving-school-mgmtfrontend.vercel.app
+```
+
+Redeploy the backend after changing its configuration. An existing Render
+environment variable overrides the defaults in the repository. Other frontend
+domains, including Vercel preview URLs, must be explicitly added if needed;
+do not allow every origin. A rejected CORS preflight can return HTTP 403 even
+on the public login endpoints.
+
 Key settings live in `backend/src/main/resources/application.yml`:
 
 ```yaml
